@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import Icon from "@/components/Icon.tsx";
+import LastUpdate from "@/components/LastUpdate.tsx";
 import { PillNav, Rail } from "@/components/Nav.tsx";
 import ThemeToggle, { themeInitScript } from "@/components/ThemeToggle.tsx";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <Suspense fallback={<nav className="pillnav" />}><PillNav /></Suspense>
             <div className="top-actions">
+              <Suspense fallback={null}><LastUpdate /></Suspense>
               <ThemeToggle />
               <a className="icon-btn" href="https://kshe.ipb.ac.id" target="_blank" rel="noopener" aria-label="Website Departemen KSHE" title="Website Departemen KSHE">
                 <Icon name="arrow" size={18} />
