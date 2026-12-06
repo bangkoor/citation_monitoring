@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { LecturerRow } from "@/lib/queries.ts";
 import Avatar from "./Avatar.tsx";
+import { fullName } from "@/lib/titles.ts";
 
 const nf = new Intl.NumberFormat("id-ID");
 const f = (v: number | null | undefined) => (v === null || v === undefined ? "–" : nf.format(v));
@@ -91,8 +92,8 @@ export default function LecturerTable({
               const g = growth(r);
               return (
                 <tr key={r.id} className={r.active ? "" : "inactive"}>
-                  <td>
-                    <Link className="name-cell" href={`/dosen/${r.id}${qs}`}><Avatar name={r.name} division={r.division_code} />{r.name}</Link>
+                  <td className="wrap name-td">
+                    <Link className="name-cell" href={`/dosen/${r.id}${qs}`}><Avatar name={r.name} division={r.division_code} />{fullName(r.name)}</Link>
                     {!r.active && <span className="pill" style={{ marginLeft: 6 }}>tidak aktif</span>}
                     {!r.scopus_id && <span className="pill" style={{ marginLeft: 6 }}>tanpa Scopus ID</span>}
                   </td>

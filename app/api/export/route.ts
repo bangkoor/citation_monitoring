@@ -1,6 +1,7 @@
 import ExcelJS from "exceljs";
 import { getAllPublications, getDivisionSummaries, getLastSync, getLecturers } from "@/lib/queries.ts";
 import { parseRange, rangeLabel } from "@/lib/range.ts";
+import { fullName } from "@/lib/titles.ts";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -61,6 +62,7 @@ export async function GET(req: Request) {
   const ws2 = wb.addWorksheet("Dosen");
   ws2.columns = [
     { header: "Nama", key: "name", width: 30 },
+    { header: "Nama dan gelar", key: "full", width: 42 },
     { header: "Divisi", key: "div", width: 8 },
     { header: "Jabatan akademik", key: "rank", width: 20 },
     { header: "Status", key: "status", width: 22 },
@@ -78,7 +80,7 @@ export async function GET(req: Request) {
   ];
   for (const l of lecturers) {
     const row: Record<string, unknown> = {
-      name: l.name, div: l.division_code, rank: l.academic_rank, status: l.active ? "Aktif" : (l.status_note ?? "Tidak aktif"),
+      name: l.name, full: fullName(l.name), div: l.division_code, rank: l.academic_rank, status: l.active ? "Aktif" : (l.status_note ?? "Tidak aktif"),
       scopus: l.scopus_id, sinta: l.sinta_id, pubs: l.pubs_range, citesr: l.cites_range, docs: l.documents, cites: l.citations,
       growth: l.citations !== null && l.citations_prev !== null ? l.citations - l.citations_prev : null,
       h: l.h_index, q1: l.q1, date: l.snapshot_date,
