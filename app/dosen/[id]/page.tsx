@@ -5,6 +5,7 @@ import Avatar from "@/components/Avatar.tsx";
 import PageTools from "@/components/PageTools.tsx";
 import DivisionIcon from "@/components/DivisionIcon.tsx";
 import { fmt } from "@/lib/format.ts";
+import { fullName } from "@/lib/titles.ts";
 import { getFirstPubYear, getLecturer } from "@/lib/queries.ts";
 import { parseRange, rangeLabel, rangeQuery } from "@/lib/range.ts";
 
@@ -40,7 +41,7 @@ export default async function LecturerPage({ params, searchParams }: {
         <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
           <Avatar name={l.name} division={l.division_code} size={64} />
           <div>
-            <h1>{l.name}</h1>
+            <h1>{fullName(l.name)}</h1>
       <p className="sub">
         {l.division_code && <><DivisionIcon code={l.division_code} size={16} /> <Link href={`/divisi/${l.division_code}${qs}`}>Divisi {l.division_name}</Link> · </>}
         {l.academic_rank ?? ""}{l.status_note ? ` · ${l.status_note}` : ""}

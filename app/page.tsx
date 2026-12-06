@@ -7,6 +7,7 @@ import ExportButton from "@/components/ExportButton.tsx";
 import Icon from "@/components/Icon.tsx";
 import PageTools from "@/components/PageTools.tsx";
 import { colorFor } from "@/lib/colors.ts";
+import { fullName } from "@/lib/titles.ts";
 import DivisionIcon from "@/components/DivisionIcon.tsx";
 import { fmt, fmt1, fmtDate } from "@/lib/format.ts";
 import {
@@ -119,7 +120,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                 <li key={l.id}>
                   <Link href={`/dosen/${l.id}${qs}`}>
                     <Avatar name={l.name} division={l.division_code} />
-                    <span className="who"><b>{l.name}</b><span>{l.division_code} · {fmt(l.pubs_range)} publikasi</span></span>
+                    <span className="who"><b>{fullName(l.name)}</b><span>{l.division_code} · {fmt(l.pubs_range)} publikasi</span></span>
                     <span className="val">{fmt(l.cites_range)}</span>
                   </Link>
                 </li>
